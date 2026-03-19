@@ -1,9 +1,10 @@
+import os
 import sqlite3
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, MessageHandler, filters, ContextTypes
 
-bot_token = os.environ.get("BOT_TOKEN")
-bot = Bot(token=bot_token)
+# گرفتن توکن از Railway
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
 
 # دیتابیس
 conn = sqlite3.connect("zekr.db", check_same_thread=False)
@@ -134,7 +135,6 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await query.answer()
 
-    # آپدیت صفحه
     if data[0] in ["inc", "dec", "reset"]:
         azkar = dict(get_azkar(user_id))
         z = data[1]
@@ -147,7 +147,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         context.user_data["adding"] = False
         await update.message.reply_text("✅ ذکر اضافه شد", reply_markup=main_menu(update.effective_user.id))
 
-app = ApplicationBuilder().token(TOKEN).build()
+# اجرای ربات
+app = ApplicationBuilder().token(BOT_TOKEN).build()
 
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CallbackQueryHandler(button))
